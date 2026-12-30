@@ -3,492 +3,1233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="30일 신약통독" />
-  <title>30일 신약통독 체크표</title>
+  <meta name="apple-mobile-web-app-title" content="성경통독" />
+  <title>성경통독표 v1.2</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            creamDark: '#F2ECE1',
+            sage: {
+              50: '#F2F6F2',
+              100: '#E1EAE1',
+              500: '#5A7D5E',
+              600: '#49684C',
+              700: '#3B543E',
+            },
+            navy: {
+              50: '#F0F3F7',
+              100: '#DCE3EC',
+              600: '#334E68',
+              700: '#243B53',
+            },
+            lent: {
+              50: '#F5F0F7',
+              100: '#E8DCEC',
+              600: '#6D4C7D',
+              700: '#533860',
+            },
+            advent: {
+              50: '#FDF2F2',
+              100: '#F9DADA',
+              600: '#9E3A3A',
+              700: '#7D2B2B',
+            },
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --primary: #1e3a8a;
-      --primary-light: #eff6ff;
-      --accent: #2563eb;
-      --success: #059669;
-      --success-bg: #ecfdf5;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --text-muted: #94a3b8;
-      --border: #e2e8f0;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    body {
+      background-color: #FAF6F0;
+      color: #2D2A26;
       -webkit-tap-highlight-color: transparent;
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 48px;
-    }
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 22px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .header-top h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .badge {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .stat-box {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-    .stat-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      display: block;
-    }
-    .stat-label {
-      font-size: 0.72rem;
-      opacity: 0.88;
-    }
-    .progress-wrap {
-      background: rgba(255, 255, 255, 0.22);
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: #34d399;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-    .action-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
-    }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-next {
-      flex: 1;
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      box-shadow: var(--shadow);
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .btn-reset {
-      background: var(--surface);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    .filters {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .filter-row::-webkit-scrollbar {
+    /* Hide scrollbar for horizontal month tabs */
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
-    .chip {
-      background: var(--surface);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    .chip.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+    /* Smooth checkbox transition */
+    .check-btn {
+      transition: all 0.16s ease-in-out;
     }
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .check-btn:active {
+      transform: scale(0.97);
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: all 0.2s ease;
+    /* Highlight animation when jumping to today */
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(90, 125, 94, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(90, 125, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(90, 125, 94, 0); }
     }
-    .card.done {
-      background: var(--success-bg);
-      border-color: #a7f3d0;
-    }
-    .card.highlight {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .check-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: #ffffff;
-      transition: all 0.2s ease;
-    }
-    .card.done .check-circle {
-      background: var(--success);
-      border-color: var(--success);
-    }
-    .check-circle svg {
-      width: 16px;
-      height: 16px;
-      stroke: #ffffff;
-      stroke-width: 3;
-      fill: none;
-      opacity: 0;
-      transform: scale(0.7);
-      transition: all 0.2s ease;
-    }
-    .card.done .check-circle svg {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .card-body {
-      flex: 1;
-      min-width: 0;
-    }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-    .day-tag {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--primary-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .card.done .day-tag {
-      color: var(--success);
-      background: #d1fae5;
-    }
-    .chap-count {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-    .reading-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      word-break: keep-all;
-    }
-    .card.done .reading-title {
-      color: #065f46;
-      text-decoration: line-through;
-      text-decoration-color: rgba(6, 95, 70, 0.45);
-    }
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-sub);
-      background: var(--surface);
-      border-radius: 16px;
-      border: 1px dashed var(--border);
-      font-size: 0.92rem;
+    .today-highlight {
+      animation: pulseHighlight 1.8s ease-out 2;
+      border-color: #5A7D5E !important;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <h1>30일 신약통독 체크표</h1>
-        <span class="badge">총 260장</span>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <span class="stat-value" id="stat-percent">0%</span>
-          <span class="stat-label">달성률</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value" id="stat-days">0/30</span>
-          <span class="stat-label">완료 일수</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value" id="stat-read">0</span>
-          <span class="stat-label">읽은 장수</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value" id="stat-remain">260</span>
-          <span class="stat-label">남은 장수</span>
-        </div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progress-bar"></div>
-      </div>
-    </header>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sage-100">
 
-    <div class="action-bar">
-      <button class="btn btn-next" id="btn-next" type="button">
-        <span id="next-label">다음 읽을 말씀: Day 1</span>
-        <span>이동 →</span>
-      </button>
-      <button class="btn btn-reset" id="btn-reset" type="button">초기화</button>
+  <!-- Sticky Header & Progress Dashboard -->
+  <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E6DFD3] shadow-sm">
+    <div class="max-w-lg mx-auto px-4 pt-3 pb-2">
+      <!-- Top Title Row -->
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-2">
+          <!-- Cute Sprout & Open Bible SVG Icon -->
+          <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="18" r="11" fill="#FDE68A" />
+              <path d="M20 26V14" stroke="#49684C" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M20 18C16 18 13.5 15.5 13.5 12.5C16.5 12.5 19.5 14.5 20 18Z" fill="#5A7D5E" />
+              <path d="M20 16.5C24 16.5 26.5 14 26.5 11C23.5 11 20.5 13 20 16.5Z" fill="#6D9771" />
+              <path d="M6 27C10.5 25 16 25 20 28C24 25 29.5 25 34 27V32C29.5 30 24 30 20 33C16 30 10.5 30 6 32V27Z" fill="#FFFFFF" stroke="#785A40" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-[#2D2A26] leading-tight">2027 성경읽기표</h1>
+        
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="openGuideBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#DFD7C8] text-xs font-semibold text-[#4E4840] hover:bg-creamDark active:scale-95 transition">
+            안내·약어
+          </button>
+          <button id="openSettingsBtn" type="button" aria-label="설정 및 백업" class="p-1.5 rounded-lg bg-white border border-[#DFD7C8] text-[#4E4840] hover:bg-creamDark active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Summary Card -->
+      <div class="bg-white rounded-2xl p-3 border border-[#E6DFD3] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+        <div class="flex items-end justify-between mb-1.5">
+          <div>
+            <span class="text-[11px] font-semibold text-[#7A7267]">전체 통독 진행률</span>
+            <div class="flex items-baseline gap-1.5">
+              <span id="totalPercent" class="text-xl font-bold text-[#2D2A26]">0.0%</span>
+              <span id="totalChapters" class="text-xs text-[#7A7267]">0 / 1,189장</span>
+            </div>
+          </div>
+          <button id="goTodayBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sage-500 text-white text-xs font-semibold shadow-sm hover:bg-sage-600 active:scale-95 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            오늘로 이동
+          </button>
+        </div>
+        <!-- Total Bar -->
+        <div class="w-full h-2.5 bg-[#EFEAE1] rounded-full overflow-hidden mb-2.5">
+          <div id="totalBar" class="h-full bg-gradient-to-r from-sage-500 to-navy-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <!-- OT / NT Split Progress -->
+        <div class="grid grid-cols-2 gap-3 text-[11px]">
+          <div>
+            <div class="flex justify-between mb-0.5">
+              <span class="font-semibold text-sage-700">구약</span>
+              <span id="otText" class="text-[#6E675E] tabular-nums">0/929장 (0%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-sage-50 rounded-full overflow-hidden">
+              <div id="otBar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5">
+              <span class="font-semibold text-navy-700">신약</span>
+              <span id="ntText" class="text-[#6E675E] tabular-nums">0/260장 (0%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-navy-50 rounded-full overflow-hidden">
+              <div id="ntBar" class="h-full bg-navy-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month Tabs (1월 ~ 12월) -->
+      <div id="monthTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-1">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-3 pb-16">
+    <!-- Current Month Banner & Filter -->
+    <div id="monthBanner" class="rounded-2xl p-3.5 mb-3 border border-[#E6DFD3] bg-white">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="monthTitle" class="text-lg font-bold text-[#2D2A26]">1월</h2>
+            <span id="monthEng" class="text-xs font-medium tracking-wide text-[#8A8276] uppercase">JANUARY 2027</span>
+          </div>
+          <p id="monthMeta" class="text-xs text-[#6E675E] mt-0.5">구약 78장 · 신약 21장</p>
+        </div>
+        <!-- Filter Toggle -->
+        <div class="inline-flex rounded-xl bg-[#F2ECE1] p-0.5 shrink-0">
+          <button id="filterAllBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-[#2D2A26] shadow-sm transition">
+            전체
+          </button>
+          <button id="filterIncompleteBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#6E675E] transition">
+            미완료
+          </button>
+        </div>
+      </div>
+      <!-- Month Season / Special Note -->
+      <div id="monthSeasonNote" class="hidden mt-2 pt-2 border-t border-[#F0EAE0] text-xs leading-relaxed rounded-lg"></div>
+      <!-- Month Mini Progress -->
+      <div class="mt-2.5 pt-2 border-t border-[#F0EAE0] flex items-center justify-between text-[11px] text-[#6E675E]">
+        <span>이달의 진행</span>
+        <span id="monthProgressText" class="font-semibold tabular-nums">0% (0/99장)</span>
+      </div>
+      <div class="w-full h-1.5 bg-[#EFEAE1] rounded-full overflow-hidden mt-1">
+        <div id="monthProgressBar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
     </div>
 
-    <div class="filters">
-      <div class="filter-row" id="week-filters">
-        <button class="chip active" data-week="all">전체 (30일)</button>
-        <button class="chip" data-week="1">1주차 (1-7일)</button>
-        <button class="chip" data-week="2">2주차 (8-14일)</button>
-        <button class="chip" data-week="3">3주차 (15-21일)</button>
-        <button class="chip" data-week="4">4주차 (22-28일)</button>
-        <button class="chip" data-week="5">5주차 (29-30일)</button>
-      </div>
-      <div class="filter-row" id="status-filters">
-        <button class="chip active" data-status="all">모두 보기</button>
-        <button class="chip" data-status="unread">미완료만</button>
-        <button class="chip" data-status="done">완료만</button>
-      </div>
+    <!-- Daily Cards Container -->
+    <div id="daysList" class="space-y-2.5">
+      <!-- Dynamically populated -->
     </div>
 
-    <main class="list" id="reading-list"></main>
+    <!-- Empty Filter Message -->
+    <div id="emptyState" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-[#E6DFD3]">
+      <div class="text-3xl mb-2">🎉</div>
+      <p class="font-bold text-[#2D2A26]">이번 달 분량을 모두 완료했어요!</p>
+      <p class="text-xs text-[#7A7267] mt-1">전체 보기를 누르면 체크한 날짜를 다시 볼 수 있어요.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-[11px] text-[#8A8276] space-y-1">
+      <p>장수: 대한성서공회 개역개정 66권 1,189장 기준 (구약 929장 / 신약 260장)</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#2D2A26] text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+    저장되었습니다
+  </div>
+
+  <!-- Guide & Abbreviations Modal -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-[#FAF6F0] w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[86vh] flex flex-col shadow-2xl border border-[#E6DFD3]">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#E6DFD3] bg-white rounded-t-3xl">
+        <h3 class="text-base font-bold text-[#2D2A26]">읽기 안내 · 성경 책 줄임말</h3>
+        <button id="closeGuideBtn" type="button" class="p-1.5 rounded-full hover:bg-creamDark text-[#6E675E]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="overflow-y-auto p-5 space-y-5 text-sm">
+        <!-- How to read -->
+        <section class="bg-white rounded-2xl p-4 border border-[#E6DFD3]">
+          <h4 class="font-bold text-sage-700 mb-2">● 이렇게 읽어요</h4>
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] mb-3">
+            <div class="bg-cream rounded-lg py-1.5"><div class="font-bold">월</div><div class="text-sage-700">구3</div><div class="text-navy-700">신1</div></div>
+            <div class="bg-cream rounded-lg py-1.5"><div class="font-bold">화</div><div class="text-sage-700">구3</div><div class="text-navy-700">신1</div></div>
+            <div class="bg-cream rounded-lg py-1.5"><div class="font-bold">수</div><div class="text-sage-700">구3</div><div class="text-navy-700">신1</div></div>
+            <div class="bg-cream rounded-lg py-1.5"><div class="font-bold">목</div><div class="text-sage-700">구3</div><div class="text-navy-700">신1</div></div>
+            <div class="bg-cream rounded-lg py-1.5"><div class="font-bold">금</div><div class="text-sage-700">구3</div><div class="text-navy-700">신1</div></div>
+            <div class="bg-cream rounded-lg py-1.5"><div class="font-bold">토</div><div class="text-sage-700">구3~4</div><div class="text-[#A8A095]">-</div></div>
+            <div class="bg-amber-50 rounded-lg py-1.5"><div class="font-bold text-amber-800">주일</div><div class="text-amber-700 mt-1">쉼</div></div>
+          </div>
+          <ul class="space-y-1.5 text-xs text-[#544E46] leading-relaxed list-disc pl-4">
+            <li>정해진 날 300일에 개신교 성경 66권(구약 929장, 신약 260장)을 한 번씩 읽어요. 하루 평균 약 4장이에요.</li>
+            <li>달마다 토요일 하루와 12월 31일은 <b>회복일</b>이에요. (1/30, 2/6 설 연휴, 3/27, 4/24, 5/29, 6/26, 7/31, 8/28, 9/18 추석 주간, 10/30, 11/27, 12/25 성탄절, 12/31 한 해 마무리)</li>
+            <li>구약과 신약 체크 칸이 따로 있어요. 한쪽만 읽은 날은 한쪽만 체크하세요.</li>
+            <li><b>시편 119편(176절)</b>은 8월 21일에 따로 읽어요. 마지막 날 12월 30일에는 말라기 4장과 요한계시록 22장을 읽어요.</li>
+            <li><b>v1.2 안내</b>: 부활절(3/28)에 맞춰 2/10~3/29 신약 순서(누가 → 마가 → 누가)를 배치하고 교회력을 표시했어요.</li>
+            <li>며칠 밀려도 괜찮아요. 빈 칸은 회복일이나 여유 있는 날에 조금씩 채워 보세요.</li>
+          </ul>
+        </section>
+
+        <!-- OT Abbreviations -->
+        <section class="bg-white rounded-2xl p-4 border border-[#E6DFD3]">
+          <h4 class="font-bold text-sage-700 mb-2">● 구약 39권 (929장)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 text-xs text-[#4E4840]" id="otAbbrList"></div>
+        </section>
+
+        <!-- NT Abbreviations -->
+        <section class="bg-white rounded-2xl p-4 border border-[#E6DFD3]">
+          <h4 class="font-bold text-navy-700 mb-2">● 신약 27권 (260장)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 text-xs text-[#4E4840]" id="ntAbbrList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Backup Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-[#FAF6F0] w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#E6DFD3] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#E6DFD3] bg-white">
+        <h3 class="text-base font-bold text-[#2D2A26]">기록 관리 (백업 · 복원 · 초기화)</h3>
+        <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-full hover:bg-creamDark text-[#6E675E]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-sm">
+        <p class="text-xs text-[#6E675E] leading-relaxed">
+          체크한 기록은 이 기기의 브라우저(localStorage)에 자동 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업 코드를 복사해 두세요.
+        </p>
+        <div class="flex gap-2">
+          <button id="exportBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-500 text-white text-xs font-semibold hover:bg-sage-600 active:scale-95 transition">
+            백업 코드 복사
+          </button>
+          <button id="importBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-navy-600 text-white text-xs font-semibold hover:bg-navy-700 active:scale-95 transition">
+            백업 코드 복원
+          </button>
+        </div>
+        <textarea id="backupTextarea" rows="3" placeholder="백업 코드를 붙여넣고 '백업 코드 복원'을 누르세요." class="w-full rounded-xl border border-[#DFD7C8] bg-white p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
+
+        <div class="pt-3 border-t border-[#E6DFD3]">
+          <button id="resetRequestBtn" type="button" class="w-full py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-semibold hover:bg-red-100 active:scale-95 transition">
+            모든 체크 기록 초기화
+          </button>
+          <div id="resetConfirmBox" class="hidden mt-2 p-3 rounded-xl bg-red-50 border border-red-200 text-center space-y-2">
+            <p class="text-xs font-semibold text-red-800">정말 모든 기록을 삭제할까요? 복구할 수 없습니다.</p>
+            <div class="flex gap-2">
+              <button id="resetCancelBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-[#4E4840]">취소</button>
+              <button id="resetConfirmBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">초기화 확인</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const PLAN = [{"day": 1, "week": 1, "reading": "마태복음 1-9장", "chapters": 9}, {"day": 2, "week": 1, "reading": "마태복음 10-18장", "chapters": 9}, {"day": 3, "week": 1, "reading": "마태복음 19-28장", "chapters": 10}, {"day": 4, "week": 1, "reading": "마가복음 1-8장", "chapters": 8}, {"day": 5, "week": 1, "reading": "마가복음 9-16장", "chapters": 8}, {"day": 6, "week": 1, "reading": "누가복음 1-8장", "chapters": 8}, {"day": 7, "week": 1, "reading": "누가복음 9-16장", "chapters": 8}, {"day": 8, "week": 2, "reading": "누가복음 17-24장", "chapters": 8}, {"day": 9, "week": 2, "reading": "요한복음 1-7장", "chapters": 7}, {"day": 10, "week": 2, "reading": "요한복음 8-14장", "chapters": 7}, {"day": 11, "week": 2, "reading": "요한복음 15-21장", "chapters": 7}, {"day": 12, "week": 2, "reading": "사도행전 1-9장", "chapters": 9}, {"day": 13, "week": 2, "reading": "사도행전 10-18장", "chapters": 9}, {"day": 14, "week": 2, "reading": "사도행전 19-28장", "chapters": 10}, {"day": 15, "week": 3, "reading": "로마서 1-8장", "chapters": 8}, {"day": 16, "week": 3, "reading": "로마서 9-16장", "chapters": 8}, {"day": 17, "week": 3, "reading": "고린도전서 1-8장", "chapters": 8}, {"day": 18, "week": 3, "reading": "고린도전서 9-16장", "chapters": 8}, {"day": 19, "week": 3, "reading": "고린도후서 1-13장", "chapters": 13}, {"day": 20, "week": 3, "reading": "갈라디아서 1-6장, 에베소서 1-6장", "chapters": 12}, {"day": 21, "week": 3, "reading": "빌립보서 1-4장, 골로새서 1-4장", "chapters": 8}, {"day": 22, "week": 4, "reading": "데살로니가전서 1-5장, 데살로니가후서 1-3장", "chapters": 8}, {"day": 23, "week": 4, "reading": "디모데전서 1-6장, 디모데후서 1-4장", "chapters": 10}, {"day": 24, "week": 4, "reading": "디도서 1-3장, 빌레몬서 1장, 히브리서 1-6장", "chapters": 10}, {"day": 25, "week": 4, "reading": "히브리서 7-13장", "chapters": 7}, {"day": 26, "week": 4, "reading": "야고보서 1-5장, 베드로전서 1-5장", "chapters": 10}, {"day": 27, "week": 4, "reading": "베드로후서 1-3장, 요한일서 1-5장", "chapters": 8}, {"day": 28, "week": 4, "reading": "요한이서 1장, 요한삼서 1장, 유다서 1장, 요한계시록 1-7장", "chapters": 10}, {"day": 29, "week": 5, "reading": "요한계시록 8-15장", "chapters": 8}, {"day": 30, "week": 5, "reading": "요한계시록 16-22장", "chapters": 7}];
-    const STORAGE_KEY = 'nt_reading_30days_v1';
+   
+    const MONTH_META = {
+      1:  { eng: 'JANUARY 2027',   ot: 78, nt: 21, note: '', theme: '' },
+      2:  { eng: 'FEBRUARY 2027',  ot: 71, nt: 20, note: '✝ 사순절 2/10(재의 수요일)~3/27 · 부활절에 맞춰 신약은 누가복음(2/10~3/5) → 마가복음(3/8~3/29) 순서로 읽어요.', theme: 'lent' },
+      3:  { eng: 'MARCH 2027',     ot: 80, nt: 23, note: '✝ 고난주간 3/21~27 · 부활절 3/28 · 마가복음 14장 성목요일(3/25), 15장 성금요일(3/26), 16장 부활절 다음 날(3/29)', theme: 'lent' },
+      4:  { eng: 'APRIL 2027',     ot: 78, nt: 22, note: '', theme: '' },
+      5:  { eng: 'MAY 2027',       ot: 77, nt: 21, note: '🕊 성령강림주일 5/16', theme: 'pentecost' },
+      6:  { eng: 'JUNE 2027',      ot: 78, nt: 22, note: '', theme: '' },
+      7:  { eng: 'JULY 2027',      ot: 81, nt: 22, note: '', theme: '' },
+      8:  { eng: 'AUGUST 2027',    ot: 75, nt: 22, note: '📖 8월 21일(토)에는 시편 119편(176절)을 따로 읽어요.', theme: '' },
+      9:  { eng: 'SEPTEMBER 2027', ot: 78, nt: 22, note: '🌕 9월 18일(토)은 추석 주간 회복일이에요.', theme: '' },
+      10: { eng: 'OCTOBER 2027',   ot: 79, nt: 21, note: '', theme: '' },
+      11: { eng: 'NOVEMBER 2027',  ot: 78, nt: 22, note: '🕯 대림절 11/28(첫째 주일)~12/24 · 12월 1일부터 신약은 요한계시록이에요.', theme: 'advent' },
+      12: { eng: 'DECEMBER 2027',  ot: 76, nt: 22, note: '🎄 대림절은 12/24까지 · 12/17 베들레헴 예언(미 5장) · 12/25 성탄절(회복일) · 12/31 한 해 마무리', theme: 'advent' },
+    };
 
-    let completedDays = new Set();
-    let currentWeek = 'all';
-    let currentStatus = 'all';
+    const READING_PLAN = {
+      1: [
+        [1,  '금', '창 1~3',   3, '마 1',  1, 'read', '', ''],
+        [2,  '토', '창 4~7',   4, '',      0, 'read', '', ''],
+        [3,  '주일', '',       0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [4,  '월', '창 8~10',  3, '마 2',  1, 'read', '', ''],
+        [5,  '화', '창 11~13', 3, '마 3',  1, 'read', '', ''],
+        [6,  '수', '창 14~16', 3, '마 4',  1, 'read', '', ''],
+        [7,  '목', '창 17~19', 3, '마 5',  1, 'read', '', ''],
+        [8,  '금', '창 20~22', 3, '마 6',  1, 'read', '', ''],
+        [9,  '토', '창 23~26', 4, '',      0, 'read', '', ''],
+        [10, '주일', '',       0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [11, '월', '창 27~29', 3, '마 7',  1, 'read', '', ''],
+        [12, '화', '창 30~32', 3, '마 8',  1, 'read', '', ''],
+        [13, '수', '창 33~35', 3, '마 9',  1, 'read', '', ''],
+        [14, '목', '창 36~38', 3, '마 10', 1, 'read', '', ''],
+        [15, '금', '창 39~41', 3, '마 11', 1, 'read', '', ''],
+        [16, '토', '창 42~44', 3, '',      0, 'read', '', ''],
+        [17, '주일', '',       0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [18, '월', '창 45~47', 3, '마 12', 1, 'read', '', ''],
+        [19, '화', '창 48~50', 3, '마 13', 1, 'read', '', ''],
+        [20, '수', '출 1~3',   3, '마 14', 1, 'read', '', ''],
+        [21, '목', '출 4~6',   3, '마 15', 1, 'read', '', ''],
+        [22, '금', '출 7~9',   3, '마 16', 1, 'read', '', ''],
+        [23, '토', '출 10~13', 4, '',      0, 'read', '', ''],
+        [24, '주일', '',       0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [25, '월', '출 14~16', 3, '마 17', 1, 'read', '', ''],
+        [26, '화', '출 17~19', 3, '마 18', 1, 'read', '', ''],
+        [27, '수', '출 20~22', 3, '마 19', 1, 'read', '', ''],
+        [28, '목', '출 23~25', 3, '마 20', 1, 'read', '', ''],
+        [29, '금', '출 26~28', 3, '마 21', 1, 'read', '', ''],
+        [30, '토', '',         0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [31, '주일', '',       0, '',      0, 'sunday', '예배와 묵상♡', ''],
+      ],
+      2: [
+        [1,  '월', '출 29~31',      3, '마 22', 1, 'read', '', ''],
+        [2,  '화', '출 32~34',      3, '마 23', 1, 'read', '', ''],
+        [3,  '수', '출 35~37',      3, '마 24', 1, 'read', '', ''],
+        [4,  '목', '출 38~40',      3, '마 25', 1, 'read', '', ''],
+        [5,  '금', '레 1~3',        3, '마 26', 1, 'read', '', ''],
+        [6,  '토', '',              0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요 (설 연휴)', ''],
+        [7,  '주일', '',            0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [8,  '월', '레 4~6',        3, '마 27', 1, 'read', '', ''],
+        [9,  '화', '레 7~9',        3, '마 28', 1, 'read', '', ''],
+        [10, '수', '레 10~12',      3, '눅 1',  1, 'read', '재의 수요일 · 사순절 시작', 'lent'],
+        [11, '목', '레 13~15',      3, '눅 2',  1, 'read', '', 'lent'],
+        [12, '금', '레 16~18',      3, '눅 3',  1, 'read', '', 'lent'],
+        [13, '토', '레 19~22',      4, '',      0, 'read', '', 'lent'],
+        [14, '주일', '',            0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [15, '월', '레 23~25',      3, '눅 4',  1, 'read', '', 'lent'],
+        [16, '화', '레 26~27, 민 1', 3, '눅 5', 1, 'read', '', 'lent'],
+        [17, '수', '민 2~4',        3, '눅 6',  1, 'read', '', 'lent'],
+        [18, '목', '민 5~7',        3, '눅 7',  1, 'read', '', 'lent'],
+        [19, '금', '민 8~10',       3, '눅 8',  1, 'read', '', 'lent'],
+        [20, '토', '민 11~13',      3, '',      0, 'read', '', 'lent'],
+        [21, '주일', '',            0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [22, '월', '민 14~16',      3, '눅 9',  1, 'read', '', 'lent'],
+        [23, '화', '민 17~19',      3, '눅 10', 1, 'read', '', 'lent'],
+        [24, '수', '민 20~22',      3, '눅 11', 1, 'read', '', 'lent'],
+        [25, '목', '민 23~25',      3, '눅 12', 1, 'read', '', 'lent'],
+        [26, '금', '민 26~28',      3, '눅 13', 1, 'read', '', 'lent'],
+        [27, '토', '민 29~32',      4, '',      0, 'read', '', 'lent'],
+        [28, '주일', '',            0, '',      0, 'sunday', '예배와 묵상♡', ''],
+      ],
+      3: [
+        [1,  '월', '민 33~35',     3, '눅 14', 1, 'read', '', 'lent'],
+        [2,  '화', '민 36, 신 1~2', 3, '눅 15', 1, 'read', '', 'lent'],
+        [3,  '수', '신 3~5',       3, '눅 16', 1, 'read', '', 'lent'],
+        [4,  '목', '신 6~8',       3, '눅 17', 1, 'read', '', 'lent'],
+        [5,  '금', '신 9~11',      3, '눅 18', 1, 'read', '', 'lent'],
+        [6,  '토', '신 12~15',     4, '',      0, 'read', '', 'lent'],
+        [7,  '주일', '',           0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [8,  '월', '신 16~18',     3, '막 1',  1, 'read', '', 'lent'],
+        [9,  '화', '신 19~21',     3, '막 2',  1, 'read', '', 'lent'],
+        [10, '수', '신 22~24',     3, '막 3',  1, 'read', '', 'lent'],
+        [11, '목', '신 25~27',     3, '막 4',  1, 'read', '', 'lent'],
+        [12, '금', '신 28~30',     3, '막 5',  1, 'read', '', 'lent'],
+        [13, '토', '신 31~34',     4, '',      0, 'read', '', 'lent'],
+        [14, '주일', '',           0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [15, '월', '수 1~3',       3, '막 6',  1, 'read', '', 'lent'],
+        [16, '화', '수 4~6',       3, '막 7',  1, 'read', '', 'lent'],
+        [17, '수', '수 7~9',       3, '막 8',  1, 'read', '', 'lent'],
+        [18, '목', '수 10~12',     3, '막 9',  1, 'read', '', 'lent'],
+        [19, '금', '수 13~15',     3, '막 10', 1, 'read', '', 'lent'],
+        [20, '토', '수 16~18',     3, '',      0, 'read', '', 'lent'],
+        [21, '주일', '',           0, '',      0, 'sunday', '종려주일 · 고난주간 시작 · 예배와 묵상♡', 'lent'],
+        [22, '월', '수 19~21',     3, '막 11', 1, 'read', '예루살렘 입성 본문', 'lent'],
+        [23, '화', '수 22~24',     3, '막 12', 1, 'read', '', 'lent'],
+        [24, '수', '삿 1~3',       3, '막 13', 1, 'read', '', 'lent'],
+        [25, '목', '삿 4~6',       3, '막 14', 1, 'read', '성목요일', 'lent'],
+        [26, '금', '삿 7~9',       3, '막 15', 1, 'read', '성금요일', 'lent'],
+        [27, '토', '',             0, '',      0, 'recovery', '성토요일 · 회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', 'lent'],
+        [28, '주일', '',           0, '',      0, 'sunday', '부활절 · 예배와 묵상♡', 'easter'],
+        [29, '월', '삿 10~12',     3, '막 16', 1, 'read', '부활 본문', 'easter'],
+        [30, '화', '삿 13~15',     3, '눅 19', 1, 'read', '', ''],
+        [31, '수', '삿 16~18',     3, '눅 20', 1, 'read', '', ''],
+      ],
+      4: [
+        [1,  '목', '삿 19~21',       3, '눅 21', 1, 'read', '', ''],
+        [2,  '금', '룻 1~3',         3, '눅 22', 1, 'read', '', ''],
+        [3,  '토', '룻 4, 삼상 1~3', 4, '',      0, 'read', '', ''],
+        [4,  '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [5,  '월', '삼상 4~6',       3, '눅 23', 1, 'read', '', ''],
+        [6,  '화', '삼상 7~9',       3, '눅 24', 1, 'read', '', ''],
+        [7,  '수', '삼상 10~12',     3, '요 1',  1, 'read', '', ''],
+        [8,  '목', '삼상 13~15',     3, '요 2',  1, 'read', '', ''],
+        [9,  '금', '삼상 16~18',     3, '요 3',  1, 'read', '', ''],
+        [10, '토', '삼상 19~22',     4, '',      0, 'read', '', ''],
+        [11, '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [12, '월', '삼상 23~25',     3, '요 4',  1, 'read', '', ''],
+        [13, '화', '삼상 26~28',     3, '요 5',  1, 'read', '', ''],
+        [14, '수', '삼상 29~31',     3, '요 6',  1, 'read', '', ''],
+        [15, '목', '삼하 1~3',       3, '요 7',  1, 'read', '', ''],
+        [16, '금', '삼하 4~6',       3, '요 8',  1, 'read', '', ''],
+        [17, '토', '삼하 7~10',      4, '',      0, 'read', '', ''],
+        [18, '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [19, '월', '삼하 11~13',     3, '요 9',  1, 'read', '', ''],
+        [20, '화', '삼하 14~16',     3, '요 10', 1, 'read', '', ''],
+        [21, '수', '삼하 17~19',     3, '요 11', 1, 'read', '', ''],
+        [22, '목', '삼하 20~22',     3, '요 12', 1, 'read', '', ''],
+        [23, '금', '삼하 23~24, 왕상 1', 3, '요 13', 1, 'read', '', ''],
+        [24, '토', '',               0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [25, '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [26, '월', '왕상 2~4',       3, '요 14', 1, 'read', '', ''],
+        [27, '화', '왕상 5~7',       3, '요 15', 1, 'read', '', ''],
+        [28, '수', '왕상 8~10',      3, '요 16', 1, 'read', '', ''],
+        [29, '목', '왕상 11~13',     3, '요 17', 1, 'read', '', ''],
+        [30, '금', '왕상 14~16',     3, '요 18', 1, 'read', '', ''],
+      ],
+      5: [
+        [1,  '토', '왕상 17~19',         3, '',      0, 'read', '', ''],
+        [2,  '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [3,  '월', '왕상 20~22',         3, '요 19', 1, 'read', '', ''],
+        [4,  '화', '왕하 1~3',           3, '요 20', 1, 'read', '', ''],
+        [5,  '수', '왕하 4~6',           3, '요 21', 1, 'read', '', ''],
+        [6,  '목', '왕하 7~9',           3, '행 1',  1, 'read', '', ''],
+        [7,  '금', '왕하 10~12',         3, '행 2',  1, 'read', '', ''],
+        [8,  '토', '왕하 13~16',         4, '',      0, 'read', '', ''],
+        [9,  '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [10, '월', '왕하 17~19',         3, '행 3',  1, 'read', '', ''],
+        [11, '화', '왕하 20~22',         3, '행 4',  1, 'read', '', ''],
+        [12, '수', '왕하 23~25',         3, '행 5',  1, 'read', '', ''],
+        [13, '목', '대상 1~3',           3, '행 6',  1, 'read', '', ''],
+        [14, '금', '대상 4~6',           3, '행 7',  1, 'read', '', ''],
+        [15, '토', '대상 7~10',          4, '',      0, 'read', '', ''],
+        [16, '주일', '',                 0, '',      0, 'sunday', '성령강림주일 · 예배와 묵상♡', 'pentecost'],
+        [17, '월', '대상 11~13',         3, '행 8',  1, 'read', '', ''],
+        [18, '화', '대상 14~16',         3, '행 9',  1, 'read', '', ''],
+        [19, '수', '대상 17~19',         3, '행 10', 1, 'read', '', ''],
+        [20, '목', '대상 20~22',         3, '행 11', 1, 'read', '', ''],
+        [21, '금', '대상 23~25',         3, '행 12', 1, 'read', '', ''],
+        [22, '토', '대상 26~28',         3, '',      0, 'read', '', ''],
+        [23, '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [24, '월', '대상 29, 대하 1~2',  3, '행 13', 1, 'read', '', ''],
+        [25, '화', '대하 3~5',           3, '행 14', 1, 'read', '', ''],
+        [26, '수', '대하 6~8',           3, '행 15', 1, 'read', '', ''],
+        [27, '목', '대하 9~11',          3, '행 16', 1, 'read', '', ''],
+        [28, '금', '대하 12~14',         3, '행 17', 1, 'read', '', ''],
+        [29, '토', '',                   0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [30, '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [31, '월', '대하 15~17',         3, '행 18', 1, 'read', '', ''],
+      ],
+      6: [
+        [1,  '화', '대하 18~20',         3, '행 19', 1, 'read', '', ''],
+        [2,  '수', '대하 21~23',         3, '행 20', 1, 'read', '', ''],
+        [3,  '목', '대하 24~26',         3, '행 21', 1, 'read', '', ''],
+        [4,  '금', '대하 27~29',         3, '행 22', 1, 'read', '', ''],
+        [5,  '토', '대하 30~33',         4, '',      0, 'read', '', ''],
+        [6,  '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [7,  '월', '대하 34~36',         3, '행 23', 1, 'read', '', ''],
+        [8,  '화', '스 1~3',             3, '행 24', 1, 'read', '', ''],
+        [9,  '수', '스 4~6',             3, '행 25', 1, 'read', '', ''],
+        [10, '목', '스 7~9',             3, '행 26', 1, 'read', '', ''],
+        [11, '금', '스 10, 느 1~2',      3, '행 27', 1, 'read', '', ''],
+        [12, '토', '느 3~6',             4, '',      0, 'read', '', ''],
+        [13, '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [14, '월', '느 7~9',             3, '행 28', 1, 'read', '', ''],
+        [15, '화', '느 10~12',           3, '롬 1',  1, 'read', '', ''],
+        [16, '수', '느 13, 에 1~2',      3, '롬 2',  1, 'read', '', ''],
+        [17, '목', '에 3~5',             3, '롬 3',  1, 'read', '', ''],
+        [18, '금', '에 6~8',             3, '롬 4',  1, 'read', '', ''],
+        [19, '토', '에 9~10, 욥 1~2',    4, '',      0, 'read', '', ''],
+        [20, '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [21, '월', '욥 3~5',             3, '롬 5',  1, 'read', '', ''],
+        [22, '화', '욥 6~8',             3, '롬 6',  1, 'read', '', ''],
+        [23, '수', '욥 9~11',            3, '롬 7',  1, 'read', '', ''],
+        [24, '목', '욥 12~14',           3, '롬 8',  1, 'read', '', ''],
+        [25, '금', '욥 15~17',           3, '롬 9',  1, 'read', '', ''],
+        [26, '토', '',                   0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [27, '주일', '',                 0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [28, '월', '욥 18~20',           3, '롬 10', 1, 'read', '', ''],
+        [29, '화', '욥 21~23',           3, '롬 11', 1, 'read', '', ''],
+        [30, '수', '욥 24~26',           3, '롬 12', 1, 'read', '', ''],
+      ],
+      7: [
+        [1,  '목', '욥 27~29',     3, '롬 13',  1, 'read', '', ''],
+        [2,  '금', '욥 30~32',     3, '롬 14',  1, 'read', '', ''],
+        [3,  '토', '욥 33~35',     3, '',       0, 'read', '', ''],
+        [4,  '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [5,  '월', '욥 36~38',     3, '롬 15',  1, 'read', '', ''],
+        [6,  '화', '욥 39~41',     3, '롬 16',  1, 'read', '', ''],
+        [7,  '수', '욥 42, 시 1~2', 3, '고전 1', 1, 'read', '', ''],
+        [8,  '목', '시 3~5',       3, '고전 2',  1, 'read', '', ''],
+        [9,  '금', '시 6~8',       3, '고전 3',  1, 'read', '', ''],
+        [10, '토', '시 9~12',      4, '',       0, 'read', '', ''],
+        [11, '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [12, '월', '시 13~15',     3, '고전 4',  1, 'read', '', ''],
+        [13, '화', '시 16~18',     3, '고전 5',  1, 'read', '', ''],
+        [14, '수', '시 19~21',     3, '고전 6',  1, 'read', '', ''],
+        [15, '목', '시 22~24',     3, '고전 7',  1, 'read', '', ''],
+        [16, '금', '시 25~27',     3, '고전 8',  1, 'read', '', ''],
+        [17, '토', '시 28~31',     4, '',       0, 'read', '', ''],
+        [18, '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [19, '월', '시 32~34',     3, '고전 9',  1, 'read', '', ''],
+        [20, '화', '시 35~37',     3, '고전 10', 1, 'read', '', ''],
+        [21, '수', '시 38~40',     3, '고전 11', 1, 'read', '', ''],
+        [22, '목', '시 41~43',     3, '고전 12', 1, 'read', '', ''],
+        [23, '금', '시 44~46',     3, '고전 13', 1, 'read', '', ''],
+        [24, '토', '시 47~50',     4, '',       0, 'read', '', ''],
+        [25, '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [26, '월', '시 51~53',     3, '고전 14', 1, 'read', '', ''],
+        [27, '화', '시 54~56',     3, '고전 15', 1, 'read', '', ''],
+        [28, '수', '시 57~59',     3, '고전 16', 1, 'read', '', ''],
+        [29, '목', '시 60~62',     3, '고후 1',  1, 'read', '', ''],
+        [30, '금', '시 63~65',     3, '고후 2',  1, 'read', '', ''],
+        [31, '토', '',             0, '',       0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+      ],
+      8: [
+        [1,  '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [2,  '월', '시 66~68',     3, '고후 3',  1, 'read', '', ''],
+        [3,  '화', '시 69~71',     3, '고후 4',  1, 'read', '', ''],
+        [4,  '수', '시 72~74',     3, '고후 5',  1, 'read', '', ''],
+        [5,  '목', '시 75~77',     3, '고후 6',  1, 'read', '', ''],
+        [6,  '금', '시 78~80',     3, '고후 7',  1, 'read', '', ''],
+        [7,  '토', '시 81~84',     4, '',       0, 'read', '', ''],
+        [8,  '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [9,  '월', '시 85~87',     3, '고후 8',  1, 'read', '', ''],
+        [10, '화', '시 88~90',     3, '고후 9',  1, 'read', '', ''],
+        [11, '수', '시 91~93',     3, '고후 10', 1, 'read', '', ''],
+        [12, '목', '시 94~96',     3, '고후 11', 1, 'read', '', ''],
+        [13, '금', '시 97~99',     3, '고후 12', 1, 'read', '', ''],
+        [14, '토', '시 100~103',   4, '',       0, 'read', '', ''],
+        [15, '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [16, '월', '시 104~106',   3, '고후 13', 1, 'read', '', ''],
+        [17, '화', '시 107~109',   3, '갈 1',    1, 'read', '', ''],
+        [18, '수', '시 110~112',   3, '갈 2',    1, 'read', '', ''],
+        [19, '목', '시 113~115',   3, '갈 3',    1, 'read', '', ''],
+        [20, '금', '시 116~118',   3, '갈 4',    1, 'read', '', ''],
+        [21, '토', '시 119',       1, '',       0, 'read', '시편 119편(176절) 단독 읽기 · 아침/저녁으로 나누어도 좋아요', ''],
+        [22, '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [23, '월', '시 120~122',   3, '갈 5',    1, 'read', '', ''],
+        [24, '화', '시 123~125',   3, '갈 6',    1, 'read', '', ''],
+        [25, '수', '시 126~128',   3, '엡 1',    1, 'read', '', ''],
+        [26, '목', '시 129~131',   3, '엡 2',    1, 'read', '', ''],
+        [27, '금', '시 132~134',   3, '엡 3',    1, 'read', '', ''],
+        [28, '토', '',             0, '',       0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [29, '주일', '',           0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [30, '월', '시 135~137',   3, '엡 4',    1, 'read', '', ''],
+        [31, '화', '시 138~140',   3, '엡 5',    1, 'read', '', ''],
+      ],
+      9: [
+        [1,  '수', '시 141~143',     3, '엡 6',  1, 'read', '', ''],
+        [2,  '목', '시 144~146',     3, '빌 1',  1, 'read', '', ''],
+        [3,  '금', '시 147~149',     3, '빌 2',  1, 'read', '', ''],
+        [4,  '토', '시 150, 잠 1~3', 4, '',      0, 'read', '', ''],
+        [5,  '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [6,  '월', '잠 4~6',         3, '빌 3',  1, 'read', '', ''],
+        [7,  '화', '잠 7~9',         3, '빌 4',  1, 'read', '', ''],
+        [8,  '수', '잠 10~12',       3, '골 1',  1, 'read', '', ''],
+        [9,  '목', '잠 13~15',       3, '골 2',  1, 'read', '', ''],
+        [10, '금', '잠 16~18',       3, '골 3',  1, 'read', '', ''],
+        [11, '토', '잠 19~22',       4, '',      0, 'read', '', ''],
+        [12, '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [13, '월', '잠 23~25',       3, '골 4',  1, 'read', '', ''],
+        [14, '화', '잠 26~28',       3, '살전 1', 1, 'read', '', ''],
+        [15, '수', '잠 29~31',       3, '살전 2', 1, 'read', '', ''],
+        [16, '목', '전 1~3',         3, '살전 3', 1, 'read', '', ''],
+        [17, '금', '전 4~6',         3, '살전 4', 1, 'read', '', ''],
+        [18, '토', '',               0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요 (추석 주간)', ''],
+        [19, '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [20, '월', '전 7~9',         3, '살전 5', 1, 'read', '', ''],
+        [21, '화', '전 10~12',       3, '살후 1', 1, 'read', '', ''],
+        [22, '수', '아 1~3',         3, '살후 2', 1, 'read', '', ''],
+        [23, '목', '아 4~6',         3, '살후 3', 1, 'read', '', ''],
+        [24, '금', '아 7~8, 사 1',   3, '딤전 1', 1, 'read', '', ''],
+        [25, '토', '사 2~5',         4, '',      0, 'read', '', ''],
+        [26, '주일', '',             0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [27, '월', '사 6~8',         3, '딤전 2', 1, 'read', '', ''],
+        [28, '화', '사 9~11',        3, '딤전 3', 1, 'read', '', ''],
+        [29, '수', '사 12~14',       3, '딤전 4', 1, 'read', '', ''],
+        [30, '목', '사 15~17',       3, '딤전 5', 1, 'read', '', ''],
+      ],
+      10: [
+        [1,  '금', '사 18~20',      3, '딤전 6', 1, 'read', '', ''],
+        [2,  '토', '사 21~24',      4, '',       0, 'read', '', ''],
+        [3,  '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [4,  '월', '사 25~27',      3, '딤후 1', 1, 'read', '', ''],
+        [5,  '화', '사 28~30',      3, '딤후 2', 1, 'read', '', ''],
+        [6,  '수', '사 31~33',      3, '딤후 3', 1, 'read', '', ''],
+        [7,  '목', '사 34~36',      3, '딤후 4', 1, 'read', '', ''],
+        [8,  '금', '사 37~39',      3, '딛 1',   1, 'read', '', ''],
+        [9,  '토', '사 40~43',      4, '',       0, 'read', '', ''],
+        [10, '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [11, '월', '사 44~46',      3, '딛 2',   1, 'read', '', ''],
+        [12, '화', '사 47~49',      3, '딛 3',   1, 'read', '', ''],
+        [13, '수', '사 50~52',      3, '몬 1',   1, 'read', '', ''],
+        [14, '목', '사 53~55',      3, '히 1',   1, 'read', '', ''],
+        [15, '금', '사 56~58',      3, '히 2',   1, 'read', '', ''],
+        [16, '토', '사 59~62',      4, '',       0, 'read', '', ''],
+        [17, '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [18, '월', '사 63~65',      3, '히 3',   1, 'read', '', ''],
+        [19, '화', '사 66, 렘 1~2', 3, '히 4',   1, 'read', '', ''],
+        [20, '수', '렘 3~5',        3, '히 5',   1, 'read', '', ''],
+        [21, '목', '렘 6~8',        3, '히 6',   1, 'read', '', ''],
+        [22, '금', '렘 9~11',       3, '히 7',   1, 'read', '', ''],
+        [23, '토', '렘 12~15',      4, '',       0, 'read', '', ''],
+        [24, '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [25, '월', '렘 16~18',      3, '히 8',   1, 'read', '', ''],
+        [26, '화', '렘 19~21',      3, '히 9',   1, 'read', '', ''],
+        [27, '수', '렘 22~24',      3, '히 10',  1, 'read', '', ''],
+        [28, '목', '렘 25~27',      3, '히 11',  1, 'read', '', ''],
+        [29, '금', '렘 28~30',      3, '히 12',  1, 'read', '', ''],
+        [30, '토', '',              0, '',       0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [31, '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+      ],
+      11: [
+        [1,  '월', '렘 31~33',      3, '히 13',  1, 'read', '', ''],
+        [2,  '화', '렘 34~36',      3, '약 1',   1, 'read', '', ''],
+        [3,  '수', '렘 37~39',      3, '약 2',   1, 'read', '', ''],
+        [4,  '목', '렘 40~42',      3, '약 3',   1, 'read', '', ''],
+        [5,  '금', '렘 43~45',      3, '약 4',   1, 'read', '', ''],
+        [6,  '토', '렘 46~49',      4, '',       0, 'read', '', ''],
+        [7,  '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [8,  '월', '렘 50~52',      3, '약 5',   1, 'read', '', ''],
+        [9,  '화', '애 1~3',        3, '벧전 1', 1, 'read', '', ''],
+        [10, '수', '애 4~5, 겔 1',  3, '벧전 2', 1, 'read', '', ''],
+        [11, '목', '겔 2~4',        3, '벧전 3', 1, 'read', '', ''],
+        [12, '금', '겔 5~7',        3, '벧전 4', 1, 'read', '', ''],
+        [13, '토', '겔 8~11',       4, '',       0, 'read', '', ''],
+        [14, '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [15, '월', '겔 12~14',      3, '벧전 5', 1, 'read', '', ''],
+        [16, '화', '겔 15~17',      3, '벧후 1', 1, 'read', '', ''],
+        [17, '수', '겔 18~20',      3, '벧후 2', 1, 'read', '', ''],
+        [18, '목', '겔 21~23',      3, '벧후 3', 1, 'read', '', ''],
+        [19, '금', '겔 24~26',      3, '요일 1', 1, 'read', '', ''],
+        [20, '토', '겔 27~30',      4, '',       0, 'read', '', ''],
+        [21, '주일', '',            0, '',       0, 'sunday', '예배와 묵상♡', ''],
+        [22, '월', '겔 31~33',      3, '요일 2', 1, 'read', '', ''],
+        [23, '화', '겔 34~36',      3, '요일 3', 1, 'read', '', ''],
+        [24, '수', '겔 37~39',      3, '요일 4', 1, 'read', '', ''],
+        [25, '목', '겔 40~42',      3, '요일 5', 1, 'read', '', ''],
+        [26, '금', '겔 43~45',      3, '요이 1', 1, 'read', '', ''],
+        [27, '토', '',              0, '',       0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', ''],
+        [28, '주일', '',            0, '',       0, 'sunday', '🕯 대림절 첫째 주일 · 예배와 묵상♡', 'advent'],
+        [29, '월', '겔 46~48',      3, '요삼 1', 1, 'read', '', 'advent'],
+        [30, '화', '단 1~3',        3, '유 1',   1, 'read', '', 'advent'],
+      ],
+      12: [
+        [1,  '수', '단 4~6',        3, '계 1',  1, 'read', '', 'advent'],
+        [2,  '목', '단 7~9',        3, '계 2',  1, 'read', '', 'advent'],
+        [3,  '금', '단 10~12',      3, '계 3',  1, 'read', '', 'advent'],
+        [4,  '토', '호 1~4',        4, '',      0, 'read', '', 'advent'],
+        [5,  '주일', '',            0, '',      0, 'sunday', '🕯🕯 대림절 둘째 주일 · 예배와 묵상♡', 'advent'],
+        [6,  '월', '호 5~7',        3, '계 4',  1, 'read', '', 'advent'],
+        [7,  '화', '호 8~10',       3, '계 5',  1, 'read', '', 'advent'],
+        [8,  '수', '호 11~13',      3, '계 6',  1, 'read', '', 'advent'],
+        [9,  '목', '호 14, 욜 1~2', 3, '계 7',  1, 'read', '', 'advent'],
+        [10, '금', '욜 3, 암 1~2',  3, '계 8',  1, 'read', '', 'advent'],
+        [11, '토', '암 3~6',        4, '',      0, 'read', '', 'advent'],
+        [12, '주일', '',            0, '',      0, 'sunday', '🕯🕯🕯 대림절 셋째 주일 · 예배와 묵상♡', 'advent'],
+        [13, '월', '암 7~9',        3, '계 9',  1, 'read', '', 'advent'],
+        [14, '화', '옵 1, 욘 1~2',  3, '계 10', 1, 'read', '', 'advent'],
+        [15, '수', '욘 3~4, 미 1',  3, '계 11', 1, 'read', '', 'advent'],
+        [16, '목', '미 2~4',        3, '계 12', 1, 'read', '', 'advent'],
+        [17, '금', '미 5~7',        3, '계 13', 1, 'read', '미 5 베들레헴 예언 본문', 'advent'],
+        [18, '토', '나 1~3, 합 1',  4, '',      0, 'read', '', 'advent'],
+        [19, '주일', '',            0, '',      0, 'sunday', '🕯🕯🕯🕯 대림절 넷째 주일 · 예배와 묵상♡', 'advent'],
+        [20, '월', '합 2~3, 습 1',  3, '계 14', 1, 'read', '', 'advent'],
+        [21, '화', '습 2~3, 학 1',  3, '계 15', 1, 'read', '', 'advent'],
+        [22, '수', '학 2, 슥 1~2',  3, '계 16', 1, 'read', '', 'advent'],
+        [23, '목', '슥 3~5',        3, '계 17', 1, 'read', '', 'advent'],
+        [24, '금', '슥 6~8',        3, '계 18', 1, 'read', '', 'advent'],
+        [25, '토', '',              0, '',      0, 'recovery', '🎄 성탄절 · 회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요', 'christmas'],
+        [26, '주일', '',            0, '',      0, 'sunday', '예배와 묵상♡', ''],
+        [27, '월', '슥 9~11',       3, '계 19', 1, 'read', '', ''],
+        [28, '화', '슥 12~14',      3, '계 20', 1, 'read', '', ''],
+        [29, '수', '말 1~3',        3, '계 21', 1, 'read', '', ''],
+        [30, '목', '말 4',          1, '계 22', 1, 'read', '2027 성경통독 마지막 날 ✨', 'christmas'],
+        [31, '금', '',              0, '',      0, 'recovery', '회복일 - 밀린 본문 채우기 없으면 쉬어도 좋아요 (한 해 마무리)', ''],
+      ],
+    };
 
-    function loadProgress() {
+    const OT_ABBR = [
+      ['창', '창세기 50'], ['출', '출애굽기 40'], ['레', '레위기 27'], ['민', '민수기 36'], ['신', '신명기 34'],
+      ['수', '여호수아 24'], ['삿', '사사기 21'], ['룻', '룻기 4'], ['삼상', '사무엘상 31'], ['삼하', '사무엘하 24'],
+      ['왕상', '열왕기상 22'], ['왕하', '열왕기하 25'], ['대상', '역대상 29'], ['대하', '역대하 36'], ['스', '에스라 10'],
+      ['느', '느헤미야 13'], ['에', '에스더 10'], ['욥', '욥기 42'], ['시', '시편 150'], ['잠', '잠언 31'],
+      ['전', '전도서 12'], ['아', '아가 8'], ['사', '이사야 66'], ['렘', '예레미야 52'], ['애', '예레미야애가 5'],
+      ['겔', '에스겔 48'], ['단', '다니엘 12'], ['호', '호세아 14'], ['욜', '요엘 3'], ['암', '아모스 9'],
+      ['옵', '오바댜 1'], ['욘', '요나 4'], ['미', '미가 7'], ['나', '나훔 3'], ['합', '하박국 3'],
+      ['습', '스바냐 3'], ['학', '학개 2'], ['슥', '스가랴 14'], ['말', '말라기 4'],
+    ];
+
+    const NT_ABBR = [
+      ['마', '마태복음 28'], ['막', '마가복음 16'], ['눅', '누가복음 24'], ['요', '요한복음 21'], ['행', '사도행전 28'],
+      ['롬', '로마서 16'], ['고전', '고린도전서 16'], ['고후', '고린도후서 13'], ['갈', '갈라디아서 6'], ['엡', '에베소서 6'],
+      ['빌', '빌립보서 4'], ['골', '골로새서 4'], ['살전', '데살로니가전서 5'], ['살후', '데살로니가후서 3'], ['딤전', '디모데전서 6'],
+      ['딤후', '디모데후서 4'], ['딛', '디도서 3'], ['몬', '빌레몬서 1'], ['히', '히브리서 13'], ['약', '야고보서 5'],
+      ['벧전', '베드로전서 5'], ['벧후', '베드로후서 3'], ['요일', '요한일서 5'], ['요이', '요한이서 1'], ['요삼', '요한삼서 1'],
+      ['유', '유다서 1'], ['계', '요한계시록 22'],
+    ];
+
+    /* =====================================================================
+       2. 상태 관리 & LocalStorage
+       ===================================================================== */
+    const STORAGE_KEY = 'his_bible_2027_v1_2';
+    const TOTAL_OT = 929;
+    const TOTAL_NT = 260;
+    const TOTAL_ALL = TOTAL_OT + TOTAL_NT; // 1189
+
+    let state = loadState();
+    let currentMonth = getInitialMonth();
+    let currentFilter = 'all'; // 'all' | 'incomplete'
+
+    function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          completedDays = new Set(JSON.parse(saved));
-        }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
       } catch (e) {
-        console.error(e);
+        return {};
       }
     }
 
-    function saveProgress() {
+    function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedDays]));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.error(e);
+        showToast('저장 공간이 부족하거나 차단되었습니다.');
       }
     }
 
+    function getInitialMonth() {
+      const now = new Date();
+      if (now.getFullYear() === 2027) return now.getMonth() + 1;
+      return 1;
+    }
+
+    function keyFor(month, day, part) {
+      return `${month}-${day}-${part}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    /* =====================================================================
+       3. 진행률 계산 & 렌더링
+       ===================================================================== */
     function updateDashboard() {
-      const totalChapters = 260;
-      let readChapters = 0;
-      PLAN.forEach(item => {
-        if (completedDays.has(item.day)) {
-          readChapters += item.chapters;
+      let otDone = 0;
+      let ntDone = 0;
+
+      for (let m = 1; m <= 12; m++) {
+        for (const item of READING_PLAN[m]) {
+          const [day, , , otCh, , ntCh] = item;
+          if (otCh > 0 && state[keyFor(m, day, 'ot')]) otDone += otCh;
+          if (ntCh > 0 && state[keyFor(m, day, 'nt')]) ntDone += ntCh;
         }
-      });
+      }
 
-      const doneCount = completedDays.size;
-      const remainChapters = totalChapters - readChapters;
-      const percent = Math.round((readChapters / totalChapters) * 100);
+      const totalDone = otDone + ntDone;
+      const totalPct = ((totalDone / TOTAL_ALL) * 100).toFixed(1);
+      const otPct = Math.round((otDone / TOTAL_OT) * 100);
+      const ntPct = Math.round((ntDone / TOTAL_NT) * 100);
 
-      document.getElementById('stat-percent').textContent = percent + '%';
-      document.getElementById('stat-days').textContent = doneCount + '/30';
-      document.getElementById('stat-read').textContent = readChapters;
-      document.getElementById('stat-remain').textContent = remainChapters;
-      document.getElementById('progress-bar').style.width = percent + '%';
+      document.getElementById('totalPercent').textContent = `${totalPct}%`;
+      document.getElementById('totalChapters').textContent = `${totalDone.toLocaleString()} / 1,189장`;
+      document.getElementById('totalBar').style.width = `${(totalDone / TOTAL_ALL) * 100}%`;
 
-      const nextItem = PLAN.find(item => !completedDays.has(item.day));
-      const nextLabel = document.getElementById('next-label');
-      if (nextItem) {
-        nextLabel.textContent = `다음 말씀: Day ${nextItem.day} (${nextItem.reading})`;
-      } else {
-        nextLabel.textContent = '신약 30일 통독을 모두 완료했습니다!';
+      document.getElementById('otText').textContent = `${otDone}/${TOTAL_OT}장 (${otPct}%)`;
+      document.getElementById('otBar').style.width = `${(otDone / TOTAL_OT) * 100}%`;
+
+      document.getElementById('ntText').textContent = `${ntDone}/${TOTAL_NT}장 (${ntPct}%)`;
+      document.getElementById('ntBar').style.width = `${(ntDone / TOTAL_NT) * 100}%`;
+    }
+
+    function renderMonthTabs() {
+      const container = document.getElementById('monthTabs');
+      container.innerHTML = '';
+
+      for (let m = 1; m <= 12; m++) {
+        const isActive = m === currentMonth;
+        // Check if month is 100% completed
+        let mTotal = 0;
+        let mDone = 0;
+        for (const item of READING_PLAN[m]) {
+          const [d, , , otCh, , ntCh] = item;
+          mTotal += otCh + ntCh;
+          if (otCh > 0 && state[keyFor(m, d, 'ot')]) mDone += otCh;
+          if (ntCh > 0 && state[keyFor(m, d, 'nt')]) mDone += ntCh;
+        }
+        const mComplete = mTotal > 0 && mDone === mTotal;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1 border ${
+          isActive
+            ? 'bg-[#2D2A26] text-white border-[#2D2A26] shadow-sm'
+            : mComplete
+              ? 'bg-sage-50 text-sage-700 border-sage-100'
+              : 'bg-white text-[#5C554C] border-[#E6DFD3]'
+        }`;
+        btn.innerHTML = `${m}월${mComplete ? '<span class="text-[10px]">✓</span>' : ''}`;
+        btn.addEventListener('click', () => {
+          currentMonth = m;
+          renderMonthTabs();
+          renderMonthView();
+          // Scroll tab into view smoothly
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        container.appendChild(btn);
       }
     }
 
-    function renderList() {
-      const listEl = document.getElementById('reading-list');
-      listEl.innerHTML = '';
+    function getThemeBadge(theme) {
+      if (theme === 'lent') return 'bg-lent-50 text-lent-700 border-lent-100';
+      if (theme === 'easter') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (theme === 'pentecost') return 'bg-orange-50 text-orange-800 border-orange-200';
+      if (theme === 'advent') return 'bg-advent-50 text-advent-700 border-advent-100';
+      if (theme === 'christmas') return 'bg-red-50 text-red-700 border-red-200';
+      return 'bg-cream text-[#6E675E] border-[#E6DFD3]';
+    }
 
-      const filtered = PLAN.filter(item => {
-        const matchWeek = currentWeek === 'all' || String(item.week) === currentWeek;
-        const isDone = completedDays.has(item.day);
-        const matchStatus =
-          currentStatus === 'all' ||
-          (currentStatus === 'done' && isDone) ||
-          (currentStatus === 'unread' && !isDone);
-        return matchWeek && matchStatus;
-      });
+    function getAccentBorder(theme, isDone) {
+      if (isDone) return 'border-sage-100';
+      if (theme === 'lent') return 'border-l-4 border-l-lent-600 border-[#E6DFD3]';
+      if (theme === 'easter') return 'border-l-4 border-l-amber-500 border-[#E6DFD3]';
+      if (theme === 'pentecost') return 'border-l-4 border-l-orange-500 border-[#E6DFD3]';
+      if (theme === 'advent') return 'border-l-4 border-l-advent-600 border-[#E6DFD3]';
+      if (theme === 'christmas') return 'border-l-4 border-l-red-600 border-[#E6DFD3]';
+      return 'border-[#E6DFD3]';
+    }
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">조건에 해당하는 통독 일정이 없습니다.</div>';
-        return;
+    function renderMonthView() {
+      const meta = MONTH_META[currentMonth];
+      const days = READING_PLAN[currentMonth];
+
+      document.getElementById('monthTitle').textContent = `${currentMonth}월`;
+      document.getElementById('monthEng').textContent = meta.eng;
+      document.getElementById('monthMeta').textContent = `구약 ${meta.ot}장 · 신약 ${meta.nt}장 (총 ${meta.ot + meta.nt}장)`;
+
+      // Season note banner
+      const noteEl = document.getElementById('monthSeasonNote');
+      if (meta.note) {
+        noteEl.className = `mt-2.5 p-2 rounded-xl border text-xs leading-relaxed ${getThemeBadge(meta.theme)}`;
+        noteEl.textContent = meta.note;
+      } else {
+        noteEl.className = 'hidden';
       }
 
-      filtered.forEach(item => {
-        const isDone = completedDays.has(item.day);
+      // Month progress
+      let mTotal = 0;
+      let mDone = 0;
+      for (const item of days) {
+        const [d, , , otCh, , ntCh] = item;
+        mTotal += otCh + ntCh;
+        if (otCh > 0 && state[keyFor(currentMonth, d, 'ot')]) mDone += otCh;
+        if (ntCh > 0 && state[keyFor(currentMonth, d, 'nt')]) mDone += ntCh;
+      }
+      const mPct = Math.round((mDone / mTotal) * 100);
+      document.getElementById('monthProgressText').textContent = `${mPct}% (${mDone}/${mTotal}장)`;
+      document.getElementById('monthProgressBar').style.width = `${(mDone / mTotal) * 100}%`;
+
+      // Render cards
+      const listEl = document.getElementById('daysList');
+      listEl.innerHTML = '';
+      let visibleCount = 0;
+
+      for (const item of days) {
+        const [day, dow, otText, otCh, ntText, ntCh, type, note, theme] = item;
+        const otChecked = otCh > 0 && !!state[keyFor(currentMonth, day, 'ot')];
+        const ntChecked = ntCh > 0 && !!state[keyFor(currentMonth, day, 'nt')];
+        const isDayDone = type === 'read' && (otCh === 0 || otChecked) && (ntCh === 0 || ntChecked);
+
+        if (currentFilter === 'incomplete') {
+          if (type !== 'read' || isDayDone) continue;
+        }
+        visibleCount++;
+
         const card = document.createElement('div');
-        card.className = 'card' + (isDone ? ' done' : '');
-        card.id = 'day-card-' + item.day;
-        card.innerHTML = `
-          <div class="check-circle">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="day-tag">Day ${item.day}</span>
-              <span class="chap-count">${item.week}주차 · ${item.chapters}장</span>
+        card.id = `day-${currentMonth}-${day}`;
+
+        // Sunday card
+        if (type === 'sunday') {
+          card.className = `rounded-2xl px-4 py-3 border ${
+            theme ? getThemeBadge(theme) : 'bg-[#FFFBF2] border-[#EFE3C8]'
+          } flex items-center justify-between gap-3`;
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 shrink-0 text-center">
+                <div class="text-base font-bold text-[#8B6F47] leading-none">${day}</div>
+                <div class="text-[10px] font-semibold text-[#A0845C] mt-1">${dow}</div>
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-white/80 text-[10px] font-bold text-[#8B6F47] border border-[#E8D9BC] mr-1">쉼</span>
+                <span class="text-xs font-medium text-[#6B5A45]">${note}</span>
+              </div>
             </div>
-            <div class="reading-title">${item.reading}</div>
+          `;
+          listEl.appendChild(card);
+          continue;
+        }
+
+        // Recovery day card
+        if (type === 'recovery') {
+          card.className = `rounded-2xl px-4 py-3 border ${
+            theme ? getThemeBadge(theme) : 'bg-[#F3F5F7] border-[#DCE2E8]'
+          } flex items-center gap-3`;
+          card.innerHTML = `
+            <div class="w-10 shrink-0 text-center">
+              <div class="text-base font-bold text-[#4A5E73] leading-none">${day}</div>
+              <div class="text-[10px] font-semibold text-[#667B91] mt-1">${dow}</div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-[#3C4F63] leading-snug">※ ${note}</div>
+            </div>
+          `;
+          listEl.appendChild(card);
+          continue;
+        }
+
+        // Regular reading day card
+        card.className = `rounded-2xl p-3 border transition-colors ${
+          isDayDone
+            ? 'bg-sage-50/70 border-sage-100'
+            : `bg-white ${getAccentBorder(theme, false)}`
+        }`;
+
+        const dowColor = dow === '토' ? 'text-navy-600' : 'text-[#7A7267]';
+
+        card.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <!-- Date Column -->
+            <div class="w-9 shrink-0 text-center pt-1">
+              <div class="text-base font-bold leading-none ${isDayDone ? 'text-sage-600' : 'text-[#2D2A26]'}">${day}</div>
+              <div class="text-[10px] font-semibold mt-1 ${isDayDone ? 'text-sage-500' : dowColor}">${dow}</div>
+              ${isDayDone ? '<div class="text-[10px] text-sage-600 font-bold mt-0.5">완료</div>' : ''}
+            </div>
+
+            <!-- Check Buttons Column -->
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="grid ${ntCh > 0 ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+                <!-- OT Button -->
+                <button type="button" data-part="ot" data-day="${day}" class="check-btn w-full min-h-[48px] px-2.5 py-2 rounded-xl border text-left flex items-center justify-between gap-1.5 ${
+                  otChecked
+                    ? 'bg-sage-500 border-sage-500 text-white shadow-sm'
+                    : 'bg-sage-50/60 border-sage-100 text-sage-700 hover:bg-sage-100/70'
+                }">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-medium ${otChecked ? 'text-sage-100' : 'text-sage-600'}">구약 · ${otCh}장</div>
+                    <div class="text-[13px] font-bold leading-tight truncate ${otChecked ? 'line-through opacity-95' : ''}">${otText}</div>
+                  </div>
+                  <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                    otChecked ? 'bg-white border-white text-sage-600' : 'bg-white border-sage-200 text-transparent'
+                  }">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                </button>
+
+                ${ntCh > 0 ? `
+                <!-- NT Button -->
+                <button type="button" data-part="nt" data-day="${day}" class="check-btn w-full min-h-[48px] px-2.5 py-2 rounded-xl border text-left flex items-center justify-between gap-1.5 ${
+                  ntChecked
+                    ? 'bg-navy-600 border-navy-600 text-white shadow-sm'
+                    : 'bg-navy-50/60 border-navy-100 text-navy-700 hover:bg-navy-100/70'
+                }">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-medium ${ntChecked ? 'text-navy-100' : 'text-navy-600'}">신약 · ${ntCh}장</div>
+                    <div class="text-[13px] font-bold leading-tight truncate ${ntChecked ? 'line-through opacity-95' : ''}">${ntText}</div>
+                  </div>
+                  <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                    ntChecked ? 'bg-white border-white text-navy-700' : 'bg-white border-navy-200 text-transparent'
+                  }">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                </button>
+                ` : ''}
+              </div>
+              ${note ? `<div class="text-[11px] font-medium px-2 py-1 rounded-lg border ${getThemeBadge(theme)}">${note}</div>` : ''}
+            </div>
           </div>
         `;
-        card.addEventListener('click', () => {
-          if (completedDays.has(item.day)) {
-            completedDays.delete(item.day);
-          } else {
-            completedDays.add(item.day);
-          }
-          saveProgress();
-          updateDashboard();
-          renderList();
+
+        card.querySelectorAll('button[data-part]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const part = btn.dataset.part;
+            const d = Number(btn.dataset.day);
+            const k = keyFor(currentMonth, d, part);
+            if (state[k]) {
+              delete state[k];
+            } else {
+              state[k] = 1;
+            }
+            saveState();
+            updateDashboard();
+            renderMonthTabs();
+            renderMonthView();
+          });
         });
+
         listEl.appendChild(card);
-      });
+      }
+
+      document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
     }
 
-    document.getElementById('week-filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip');
-      if (!btn) return;
-      document.querySelectorAll('#week-filters .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      currentWeek = btn.dataset.week;
-      renderList();
+    /* =====================================================================
+       4. 이벤트 연결 (필터, 오늘로 이동, 모달, 백업/복원/초기화)
+       ===================================================================== */
+    function initAbbrTables() {
+      const otEl = document.getElementById('otAbbrList');
+      otEl.innerHTML = OT_ABBR.map(([k, v]) =>
+        `<div class="flex items-center gap-1.5 py-0.5"><span class="font-bold text-sage-700 w-7 shrink-0">${k}</span><span class="truncate">${v}</span></div>`
+      ).join('');
+
+      const ntEl = document.getElementById('ntAbbrList');
+      ntEl.innerHTML = NT_ABBR.map(([k, v]) =>
+        `<div class="flex items-center gap-1.5 py-0.5"><span class="font-bold text-navy-700 w-7 shrink-0">${k}</span><span class="truncate">${v}</span></div>`
+      ).join('');
+    }
+
+    // Filter buttons
+    const filterAllBtn = document.getElementById('filterAllBtn');
+    const filterIncompleteBtn = document.getElementById('filterIncompleteBtn');
+
+    filterAllBtn.addEventListener('click', () => {
+      currentFilter = 'all';
+      filterAllBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-[#2D2A26] shadow-sm transition';
+      filterIncompleteBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#6E675E] transition';
+      renderMonthView();
     });
 
-    document.getElementById('status-filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip');
-      if (!btn) return;
-      document.querySelectorAll('#status-filters .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      currentStatus = btn.dataset.status;
-      renderList();
+    filterIncompleteBtn.addEventListener('click', () => {
+      currentFilter = 'incomplete';
+      filterIncompleteBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-[#2D2A26] shadow-sm transition';
+      filterAllBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-[#6E675E] transition';
+      renderMonthView();
     });
 
-    document.getElementById('btn-next').addEventListener('click', () => {
-      const nextItem = PLAN.find(item => !completedDays.has(item.day));
-      if (!nextItem) return;
+    // Go to today button
+    document.getElementById('goTodayBtn').addEventListener('click', () => {
+      const now = new Date();
+      let targetMonth = 1;
+      let targetDay = 1;
+      if (now.getFullYear() === 2027) {
+        targetMonth = now.getMonth() + 1;
+        targetDay = now.getDate();
+      } else {
+        showToast('2027년 1월 1일로 이동합니다.');
+      }
+      currentFilter = 'all';
+      filterAllBtn.click();
+      currentMonth = targetMonth;
+      renderMonthTabs();
+      renderMonthView();
 
-      currentWeek = 'all';
-      currentStatus = 'all';
-      document.querySelectorAll('#week-filters .chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.week === 'all');
-      });
-      document.querySelectorAll('#status-filters .chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.status === 'all');
-      });
-      renderList();
+      setTimeout(() => {
+        const card = document.getElementById(`day-${targetMonth}-${targetDay}`);
+        if (card) {
+          const headerH = document.querySelector('header').offsetHeight;
+          const y = card.getBoundingClientRect().top + window.pageYOffset - headerH - 16;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          card.classList.remove('today-highlight');
+          void card.offsetWidth;
+          card.classList.add('today-highlight');
+        }
+      }, 60);
+    });
 
-      const target = document.getElementById('day-card-' + nextItem.day);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        target.classList.add('highlight');
-        setTimeout(() => target.classList.remove('highlight'), 1400);
+    // Guide Modal
+    const guideModal = document.getElementById('guideModal');
+    document.getElementById('openGuideBtn').addEventListener('click', () => {
+      guideModal.classList.remove('hidden');
+      guideModal.classList.add('flex');
+    });
+    document.getElementById('closeGuideBtn').addEventListener('click', () => {
+      guideModal.classList.add('hidden');
+      guideModal.classList.remove('flex');
+    });
+    guideModal.addEventListener('click', (e) => {
+      if (e.target === guideModal) {
+        guideModal.classList.add('hidden');
+        guideModal.classList.remove('flex');
       }
     });
 
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      if (completedDays.size === 0) return;
-      if (confirm('모든 통독 체크 기록을 초기화할까요?')) {
-        completedDays.clear();
-        saveProgress();
+    // Settings Modal
+    const settingsModal = document.getElementById('settingsModal');
+    const resetConfirmBox = document.getElementById('resetConfirmBox');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }
+    });
+
+    // Export backup code
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const code = JSON.stringify(state);
+      const ta = document.getElementById('backupTextarea');
+      ta.value = code;
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('백업 코드가 복사되었습니다!');
+      } catch (e) {
+        showToast('아래 칸의 코드를 직접 복사해 주세요.');
+      }
+    });
+
+    // Import backup code
+    document.getElementById('importBtn').addEventListener('click', () => {
+      const raw = document.getElementById('backupTextarea').value.trim();
+      if (!raw) {
+        showToast('복원할 백업 코드를 입력해 주세요.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          throw new Error('invalid');
+        }
+        state = parsed;
+        saveState();
         updateDashboard();
-        renderList();
+        renderMonthTabs();
+        renderMonthView();
+        showToast('기록을 성공적으로 복원했습니다!');
+      } catch (e) {
+        showToast('올바른 백업 코드가 아닙니다.');
       }
     });
 
-    loadProgress();
+    // Reset (no confirm() dialog used)
+    document.getElementById('resetRequestBtn').addEventListener('click', () => {
+      resetConfirmBox.classList.remove('hidden');
+    });
+    document.getElementById('resetCancelBtn').addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+    });
+    document.getElementById('resetConfirmBtn').addEventListener('click', () => {
+      state = {};
+      saveState();
+      updateDashboard();
+      renderMonthTabs();
+      renderMonthView();
+      resetConfirmBox.classList.add('hidden');
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+      showToast('모든 기록이 초기화되었습니다.');
+    });
+
+    /* =====================================================================
+       5. 초기 실행
+       ===================================================================== */
+    initAbbrTables();
     updateDashboard();
-    renderList();
+    renderMonthTabs();
+    renderMonthView();
   </script>
 </body>
 </html>

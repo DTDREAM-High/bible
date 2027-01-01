@@ -4,8 +4,8 @@
   "description": "매일 읽은 성경 진도를 체크하고 달성률을 확인하는 통독표",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f8f9fa",
-  "theme_color": "#4f46e5",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
   "orientation": "portrait",
   "icons": [
     {
